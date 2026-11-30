@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { signInWithIdentifier, sendPasswordResetEmail } from '@/app/actions/auth'
 import { GoogleButton } from '@/components/google-button'
+import { InstallAppButton } from '@/components/install-app-button'
 import { ArrowLeft, Building2, Mail } from 'lucide-react'
 
 const LINK_ERRORS: Record<string, string> = {
@@ -164,6 +165,8 @@ export default function LoginPage() {
             </div>
           )}
         </div>
+
+        <InstallAppButton />
       </div>
     </div>
   )
