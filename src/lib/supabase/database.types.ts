@@ -85,6 +85,7 @@ export type Database = {
           lease_end: string | null
           status: 'active' | 'ended'
           contract_path: string | null
+          deposit_paid_at: string | null
           created_at: string
         }
         Insert: {
@@ -99,6 +100,7 @@ export type Database = {
           lease_end?: string | null
           status?: 'active' | 'ended'
           contract_path?: string | null
+          deposit_paid_at?: string | null
           created_at?: string
         }
         Update: {
@@ -113,6 +115,7 @@ export type Database = {
           lease_end?: string | null
           status?: 'active' | 'ended'
           contract_path?: string | null
+          deposit_paid_at?: string | null
           created_at?: string
         }
         Relationships: [
@@ -772,6 +775,7 @@ export type Database = {
         Args: {
           p_tenant: string; p_full_name: string; p_phone: string | null; p_unit: string
           p_move_in: string; p_rent: number; p_deposit: number; p_lease_end: string | null
+          p_paid_at_move_in?: boolean
         }
         Returns: string
       }

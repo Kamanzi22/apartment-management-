@@ -206,14 +206,26 @@ export async function createTenantAccount(formData: FormData): Promise<Result> {
   const invalid = validateAttach(params)
   if (invalid) return { error: invalid }
 
+  // "First month's rent and deposit already received": attach_tenant (migration 21) also records a
+  // confirmed payment for the move-in month and marks the deposit received, in the same transaction.
+  // Sent only when ticked, so an unticked form makes exactly the call it made before 21.
+  const paidAtMoveIn = formData.get('paid_at_move_in') === '1'
+
   const admin = await createAdminClient()
   const login = await findOrCreateLogin(admin, params.email)
   if ('error' in login) return login
 
-  // Profile, lease and unit status change together (one SQL transaction).
-  const { error } = await auth.supabase.rpc('attach_tenant', attachArgs(login.id, params))
+  // Profile, lease, unit status (and the move-in payment) change together (one SQL transaction).
+  const { error } = await auth.supabase.rpc('attach_tenant', {
+    ...attachArgs(login.id, params),
+    ...(paidAtMoveIn ? { p_paid_at_move_in: true } : {}),
+  })
   if (error) {
     if (login.created) await admin.auth.admin.deleteUser(login.id)
+    // PGRST202: the database does not have migration 21 yet (no p_paid_at_move_in argument).
+    if (paidAtMoveIn && error.code === 'PGRST202') {
+      return { error: 'Recording the first payment needs database update 21. Untick the box to add the tenant now, and record the payment afterwards.' }
+    }
     return { error: error.message }
   }
   const warning = await afterAttach(admin, login)
