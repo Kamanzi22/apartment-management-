@@ -5,9 +5,10 @@ import { format, parseISO } from 'date-fns'
 import { toast } from 'sonner'
 import { agreePaymentPlan, giveMoreTime, issueVacateNotice, resumeRentLimit, saveLeaseOverride } from '@/app/actions/alerts'
 import { DayChips } from '@/components/day-chips'
-import { formatRWF } from '@/lib/currency'
+import { formatRWF, parseAmountInput } from '@/lib/currency'
 import { formatPeriodMonth } from '@/lib/rent-utils'
 import { LIMIT_LABELS, type LeaseLimitState } from '@/lib/rent-alerts'
+import { MoneyInput } from '@/components/money-input'
 
 export interface OverrideData {
   enabled: boolean
@@ -164,14 +165,14 @@ export function RentLimitPanel({ leaseId, limit, history, noticeDays }: {
         <div className="grid sm:grid-cols-3 gap-3 items-end">
           <div className="space-y-1">
             <label htmlFor="plan-amount" className="block text-sm font-semibold">Amount per month (RWF)</label>
-            <input id="plan-amount" type="number" min={1} inputMode="numeric" value={amount} onChange={e => setAmount(e.target.value)} className="glass-input text-sm" />
+            <MoneyInput id="plan-amount" value={amount} onChange={e => setAmount(e.target.value)} className="glass-input text-sm" />
           </div>
           <div className="space-y-1">
             <label htmlFor="plan-end" className="block text-sm font-semibold">End date</label>
             <input id="plan-end" type="date" value={end} onChange={e => setEnd(e.target.value)} className="glass-input text-sm" />
           </div>
           <button type="button" disabled={pending} className="btn-primary"
-            onClick={() => run(() => agreePaymentPlan(leaseId, Number(amount), end), 'Payment plan saved; warnings pause while it is kept')}>
+            onClick={() => run(() => agreePaymentPlan(leaseId, parseAmountInput(amount), end), 'Payment plan saved; warnings pause while it is kept')}>
             Save plan
           </button>
           <p className="text-xs text-[var(--muted)] sm:col-span-3">The first installment is due one month from today. Warnings come back if one is missed.</p>

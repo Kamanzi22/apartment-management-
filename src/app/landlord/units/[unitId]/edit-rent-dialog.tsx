@@ -10,6 +10,7 @@ import { Pencil } from 'lucide-react'
 import { toast } from 'sonner'
 import { parseAmountInput } from '@/lib/currency'
 import { currentPeriodMonth } from '@/lib/rent-utils'
+import { MoneyInput } from '@/components/money-input'
 
 export function EditRentDialog({ unitId, currentRent }: { unitId: string; currentRent: number }) {
   const [open, setOpen] = useState(false)
@@ -50,11 +51,10 @@ export function EditRentDialog({ unitId, currentRent }: { unitId: string; curren
           <form onSubmit={handleSubmit} className="space-y-4 pt-2">
             <div className="space-y-1.5">
               <Label htmlFor={`rent-${unitId}`}>New monthly rent (RWF) *</Label>
-              <Input
+              <MoneyInput
+                component={Input}
                 id={`rent-${unitId}`}
                 name="rent"
-                type="text"
-                inputMode="numeric"
                 placeholder="e.g. 1,000,000"
                 defaultValue={currentRent}
                 required

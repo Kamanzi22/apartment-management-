@@ -12,6 +12,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/u
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { MoneyInput } from '@/components/money-input'
 
 export interface ActivityRow {
   id: string
@@ -169,7 +170,7 @@ function EditRowDialog({ row, onClose }: { row: ActivityRow; onClose: () => void
         <div className="space-y-4 pt-2">
           <div className="space-y-1.5">
             <Label>Amount (RWF) *</Label>
-            <Input value={amount} onChange={e => setAmount(e.target.value)} inputMode="decimal" placeholder="e.g. 50,000" />
+            <MoneyInput component={Input} value={amount} onChange={e => setAmount(e.target.value)} placeholder="e.g. 50,000" />
           </div>
 
           {row.kind === 'in' ? (

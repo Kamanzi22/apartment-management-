@@ -338,7 +338,7 @@ export function FinancialDashboard({
           <div className="absolute right-0 top-0 h-full w-full max-w-sm bg-[rgba(244,248,250,0.92)] backdrop-blur-2xl border-l border-white/70 shadow-2xl flex flex-col">
 
             {/* Header */}
-            <div className="flex items-center justify-between px-5 py-4 border-b shrink-0">
+            <div className="flex items-center justify-between px-5 pb-4 pt-[calc(1rem+env(safe-area-inset-top))] border-b shrink-0">
               <div>
                 <p className="font-bold text-slate-900 text-lg">{selectedUnit.label}</p>
                 <div className="flex items-center gap-1.5 mt-0.5">

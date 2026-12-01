@@ -10,6 +10,7 @@ import { upsertSecurityRate, addAdditionalExpense, deleteBuildingExpense, addOth
 import { EXPENSE_CATEGORIES, MAINTENANCE_CATEGORIES, type ExpenseCategory, type MaintenanceCategory } from '@/lib/categories'
 import { toast } from 'sonner'
 import { formatRWF, parseAmountInput } from '@/lib/currency'
+import { MoneyInput } from '@/components/money-input'
 
 interface BuildingExpense {
   id: string
@@ -225,8 +226,8 @@ export function CostsDashboard({ securityMonthly, allBuildingExpenses, initialMo
           </p>
           {editingRate ? (
             <div className="flex items-center gap-2">
-              <input
-                type="text" inputMode="decimal" placeholder="e.g. 50,000"
+              <MoneyInput
+                placeholder="e.g. 50,000"
                 value={rateInput}
                 onChange={e => setRateInput(e.target.value)}
                 onKeyDown={e => { if (e.key === 'Enter') saveRate(); if (e.key === 'Escape') setEditingRate(false) }}
@@ -377,8 +378,8 @@ export function CostsDashboard({ securityMonthly, allBuildingExpenses, initialMo
             <div className="mt-1 p-3 glass-row space-y-2">
               <div className="flex gap-2">
                 <div className="flex items-center gap-1 shrink-0">
-                  <input
-                    type="text" inputMode="decimal" placeholder="e.g. 50,000"
+                  <MoneyInput
+                    placeholder="e.g. 50,000"
                     value={addAmount}
                     onChange={e => setAddAmount(e.target.value)}
                     className="w-28 text-sm border border-white/85 rounded-[14px] px-3.5 min-h-11 focus:outline-none focus:ring-3 focus:ring-[var(--accent)]/40 bg-white/70"
@@ -475,8 +476,8 @@ function AddExpenseForm({
     <div className="mt-1 p-3 glass-row space-y-2">
       <div className="flex gap-2">
         <div className="flex items-center gap-1 shrink-0">
-          <input
-            type="text" inputMode="decimal" placeholder="e.g. 50,000"
+          <MoneyInput
+            placeholder="e.g. 50,000"
             value={addAmount}
             onChange={e => setAddAmount(e.target.value)}
             className="w-28 text-sm border border-white/85 rounded-[14px] px-3.5 min-h-11 focus:outline-none focus:ring-3 focus:ring-[var(--accent)]/40 bg-white/70"
