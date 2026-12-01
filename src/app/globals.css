@@ -343,3 +343,25 @@ body {
     font-size: 16px;
   }
 }
+
+/* iOS Safari: native date/time inputs ignore width and overflow their grid
+   column. Strip the native look so they shrink to fit like other inputs. */
+input[type="date"],
+input[type="time"],
+input[type="datetime-local"],
+input[type="month"] {
+  -webkit-appearance: none;
+  appearance: none;
+  min-width: 0;
+  max-width: 100%;
+  display: block;
+}
+input[type="date"]::-webkit-date-and-time-value {
+  text-align: left;
+}
+/* Grid/flex children default to min-width:auto, which lets wide inputs
+   push past the screen edge. */
+.grid > *,
+.flex > * {
+  min-width: 0;
+}
