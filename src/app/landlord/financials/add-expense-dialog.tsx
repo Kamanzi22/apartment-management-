@@ -9,6 +9,7 @@ import { EXPENSE_CATEGORIES } from '@/lib/categories'
 import { PlusCircle } from 'lucide-react'
 import { toast } from 'sonner'
 import { format } from 'date-fns'
+import { MoneyInput } from '@/components/money-input'
 
 interface Unit { id: string; label: string }
 interface MR { id: string; category: string; description: string; unit_id: string; units?: { label: string } | null }
@@ -67,10 +68,8 @@ export function AddExpenseDialog({ units, maintenanceRequests }: Props) {
             {/* Amount */}
             <div className="space-y-1">
               <label className="text-sm font-medium text-slate-700">Amount (RWF)</label>
-              <input
+              <MoneyInput
                 name="amount"
-                type="text"
-                inputMode="decimal"
                 required
                 placeholder="e.g. 50,000"
                 className="w-full text-sm border border-white/85 rounded-[14px] px-3.5 min-h-11 text-slate-700 bg-white/70"

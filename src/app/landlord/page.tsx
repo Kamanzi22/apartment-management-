@@ -435,7 +435,7 @@ function OverviewShell({
           <Link href="/landlord" className="absolute inset-0 bg-[rgba(10,20,30,0.35)] backdrop-blur-[2px]" aria-label="Close" />
           <div className="absolute right-0 top-0 h-full w-full max-w-sm bg-[rgba(244,248,250,0.88)] backdrop-blur-2xl border-l border-white/70 shadow-2xl flex flex-col">
             {/* Header */}
-            <div className="flex items-start justify-between px-5 py-4 border-b shrink-0">
+            <div className="flex items-start justify-between px-5 pb-4 pt-[calc(1rem+env(safe-area-inset-top))] border-b shrink-0">
               <div className="space-y-0.5 flex-1 min-w-0">
                 <div className="flex items-center gap-2">
                   <p className="font-bold text-slate-900 text-lg">{unitDetail.unit.label}</p>

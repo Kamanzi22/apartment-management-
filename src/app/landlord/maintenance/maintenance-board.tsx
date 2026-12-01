@@ -13,6 +13,7 @@ import { toast } from 'sonner'
 import { MAINTENANCE_CATEGORIES, categoryLabel } from '@/lib/categories'
 import { formatRWF, parseAmountInput } from '@/lib/currency'
 import { fileUrl } from '@/lib/storage-url'
+import { MoneyInput } from '@/components/money-input'
 
 interface Request {
   id: string
@@ -299,9 +300,7 @@ export function MaintenanceBoard({ requests }: { requests: Request[] }) {
                 <label className="text-sm font-medium text-slate-700">
                   Repair cost (RWF) <span className="text-slate-400 font-normal">(optional — logged as expense)</span>
                 </label>
-                <input
-                  type="text"
-                  inputMode="decimal"
+                <MoneyInput
                   value={repairCost}
                   onChange={e => setRepairCost(e.target.value)}
                   placeholder="e.g. 50,000"

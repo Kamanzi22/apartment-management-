@@ -9,6 +9,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/u
 import { UserCog, AlertTriangle } from 'lucide-react'
 import { toast } from 'sonner'
 import { kigaliDateString } from '@/lib/rent-utils'
+import { MoneyInput } from '@/components/money-input'
 
 interface Props {
   unitId: string
@@ -57,7 +58,7 @@ export function ReplaceTenantDialog({
       </button>
 
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="max-w-md max-h-[90vh] overflow-y-auto">
+        <DialogContent className="max-w-md">
           <DialogHeader>
             <DialogTitle>Replace Tenant — {unitLabel}</DialogTitle>
           </DialogHeader>
@@ -111,10 +112,9 @@ export function ReplaceTenantDialog({
                 </div>
                 <div className="space-y-1.5">
                   <Label>Monthly rent (RWF) *</Label>
-                  <Input
+                  <MoneyInput
+                    component={Input}
                     name="monthly_rent"
-                    type="text"
-                    inputMode="decimal"
                     placeholder="e.g. 1,000,000"
                     defaultValue={monthlyRent}
                     required
@@ -122,7 +122,7 @@ export function ReplaceTenantDialog({
                 </div>
                 <div className="space-y-1.5">
                   <Label>Security deposit (RWF)</Label>
-                  <Input name="deposit_amount" type="text" inputMode="decimal" placeholder="e.g. 500,000" defaultValue="0" />
+                  <MoneyInput component={Input} name="deposit_amount" placeholder="e.g. 500,000" defaultValue="0" />
                 </div>
               </div>
             </div>

@@ -9,6 +9,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/u
 import { Pencil } from 'lucide-react'
 import { toast } from 'sonner'
 import { parseAmountInput } from '@/lib/currency'
+import { MoneyInput } from '@/components/money-input'
 
 export interface EditableLease {
   id: string
@@ -74,7 +75,7 @@ export function EditTenantDialog({ tenantId, currentName, currentEmail, currentP
       </button>
 
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="max-w-md max-h-[90vh] overflow-y-auto">
+        <DialogContent className="max-w-md">
           <DialogHeader>
             <DialogTitle>Edit Tenant Details</DialogTitle>
           </DialogHeader>
@@ -119,10 +120,9 @@ export function EditTenantDialog({ tenantId, currentName, currentEmail, currentP
                   </div>
                   <div className="space-y-1.5">
                     <Label>Monthly rent (RWF) *</Label>
-                    <Input
+                    <MoneyInput
+                      component={Input}
                       name="monthly_rent"
-                      type="text"
-                      inputMode="decimal"
                       placeholder="e.g. 1,000,000"
                       defaultValue={lease.monthly_rent}
                       required
@@ -130,10 +130,9 @@ export function EditTenantDialog({ tenantId, currentName, currentEmail, currentP
                   </div>
                   <div className="space-y-1.5">
                     <Label>Security deposit (RWF)</Label>
-                    <Input
+                    <MoneyInput
+                      component={Input}
                       name="deposit_amount"
-                      type="text"
-                      inputMode="decimal"
                       placeholder="e.g. 500,000"
                       defaultValue={lease.deposit_amount}
                     />

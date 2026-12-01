@@ -8,6 +8,7 @@ import { Label } from '@/components/ui/label'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { UserPlus } from 'lucide-react'
 import { toast } from 'sonner'
+import { MoneyInput } from '@/components/money-input'
 
 interface Unit {
   id: string
@@ -45,7 +46,7 @@ export function UnitAddTenantDialog({ unit }: { unit: Unit }) {
       </Button>
 
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="max-w-md max-h-[90vh] overflow-y-auto">
+        <DialogContent className="max-w-md">
           <DialogHeader>
             <DialogTitle>Add Tenant — {unit.label}</DialogTitle>
           </DialogHeader>
@@ -83,10 +84,9 @@ export function UnitAddTenantDialog({ unit }: { unit: Unit }) {
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1.5">
                   <Label>Monthly rent (RWF) *</Label>
-                  <Input
+                  <MoneyInput
+                    component={Input}
                     name="monthly_rent"
-                    type="text"
-                    inputMode="decimal"
                     placeholder="e.g. 1,000,000"
                     defaultValue={unit.monthly_rent}
                     required
@@ -94,7 +94,7 @@ export function UnitAddTenantDialog({ unit }: { unit: Unit }) {
                 </div>
                 <div className="space-y-1.5">
                   <Label>Security deposit (RWF)</Label>
-                  <Input name="deposit_amount" type="text" inputMode="decimal" placeholder="e.g. 500,000" defaultValue="0" />
+                  <MoneyInput component={Input} name="deposit_amount" placeholder="e.g. 500,000" defaultValue="0" />
                 </div>
               </div>
             </div>

@@ -149,7 +149,7 @@ export function RentUnitCard({ unit, leases, ledgers, arrears, limits, limitSett
         <div className="fixed inset-0 z-50 bg-[rgba(244,248,250,0.92)] backdrop-blur-2xl flex flex-col overflow-hidden">
 
           {/* Header */}
-          <div className="flex items-center gap-3 px-4 py-3 bg-gradient-to-br from-[var(--accent)] to-[var(--accent-2)] text-white shrink-0">
+          <div className="flex items-center gap-3 px-4 pb-3 pt-[calc(0.75rem+env(safe-area-inset-top))] bg-gradient-to-br from-[var(--accent)] to-[var(--accent-2)] text-white shrink-0">
             <button onClick={closeDetail} aria-label="Back" className="h-11 w-11 shrink-0 inline-flex items-center justify-center rounded-full hover:bg-white/15 transition-colors">
               <ArrowLeft className="h-5 w-5" />
             </button>

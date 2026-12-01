@@ -6,6 +6,8 @@ import { upsertSecurityRate, upsertMonthlyBill } from '@/app/actions/building-co
 import { toast } from 'sonner'
 import { format } from 'date-fns'
 import type { ExpenseWithUnit } from './page'
+import { MoneyInput } from '@/components/money-input'
+import { parseAmountInput } from '@/lib/currency'
 
 type BillKey = 'cleaning' | 'electricity_bill' | 'water_bill'
 
@@ -54,7 +56,7 @@ export function BuildingCostsSection({ securityMonthly: initialSecurity, current
   }
 
   function saveSecurityRate() {
-    const val = parseFloat(securityInput)
+    const val = parseAmountInput(securityInput)
     if (isNaN(val) || val < 0) { toast.error('Enter a valid amount'); return }
     startTransition(async () => {
       const res = await upsertSecurityRate(val)
@@ -72,7 +74,7 @@ export function BuildingCostsSection({ securityMonthly: initialSecurity, current
   }
 
   function saveBill(key: BillKey) {
-    const val = parseFloat(billInput)
+    const val = parseAmountInput(billInput)
     if (isNaN(val) || val < 0) { toast.error('Enter a valid amount'); return }
     startTransition(async () => {
       const res = await upsertMonthlyBill(key, val, currentMonth)
@@ -103,8 +105,7 @@ export function BuildingCostsSection({ securityMonthly: initialSecurity, current
           {editingSecurity ? (
             <div className="flex items-center gap-1.5">
               <span className="text-sm text-slate-500">$</span>
-              <input
-                type="number" min="0" step="0.01"
+              <MoneyInput
                 value={securityInput}
                 onChange={e => setSecurityInput(e.target.value)}
                 onKeyDown={e => { if (e.key === 'Enter') saveSecurityRate(); if (e.key === 'Escape') setEditingSecurity(false) }}
@@ -146,8 +147,7 @@ export function BuildingCostsSection({ securityMonthly: initialSecurity, current
               {editingBill === key ? (
                 <div className="flex items-center gap-1.5">
                   <span className="text-sm text-slate-500">$</span>
-                  <input
-                    type="number" min="0" step="0.01"
+                  <MoneyInput
                     value={billInput}
                     onChange={e => setBillInput(e.target.value)}
                     onKeyDown={e => { if (e.key === 'Enter') saveBill(key); if (e.key === 'Escape') setEditingBill(null) }}
