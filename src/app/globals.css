@@ -359,9 +359,8 @@ input[type="month"] {
 input[type="date"]::-webkit-date-and-time-value {
   text-align: left;
 }
-/* Grid/flex children default to min-width:auto, which lets wide inputs
+/* Grid children default to min-width:auto, which lets wide inputs
    push past the screen edge. */
-.grid > *,
-.flex > * {
+.grid > * {
   min-width: 0;
 }
