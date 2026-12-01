@@ -97,6 +97,13 @@ export function UnitAddTenantDialog({ unit }: { unit: Unit }) {
                   <MoneyInput component={Input} name="deposit_amount" placeholder="e.g. 500,000" defaultValue="0" />
                 </div>
               </div>
+              <label className="flex items-start gap-3 min-h-11 cursor-pointer">
+                <input type="checkbox" name="paid_at_move_in" value="1" className="h-5 w-5 mt-0.5 shrink-0" />
+                <span className="text-sm text-slate-700">
+                  First month&apos;s rent and deposit already received
+                  <span className="block text-xs text-slate-400">Records the move-in month as paid (confirmed) and the deposit as received.</span>
+                </span>
+              </label>
             </div>
 
             <Button type="submit" className="w-full" disabled={loading}>

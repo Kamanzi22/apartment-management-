@@ -46,6 +46,7 @@ interface LeaseData {
   lease_start: string
   lease_end: string | null
   contract_path: string | null
+  deposit_paid_at?: string | null
 }
 interface PaymentData {
   id: string
@@ -338,6 +339,9 @@ function UnitDetailView({
               <div>
                 <p className="text-xs text-slate-400">Security deposit</p>
                 <p className="text-sm text-slate-900 mt-0.5">{formatRWF(activeLease.deposit_amount)}</p>
+                {activeLease.deposit_paid_at && activeLease.deposit_amount > 0 && (
+                  <p className="text-xs text-green-700 mt-0.5">Received {format(parseISO(activeLease.deposit_paid_at), 'MMMM d, yyyy')}</p>
+                )}
               </div>
             </div>
           </CardContent>
@@ -540,10 +544,7 @@ export default async function UnitDetailPage({
       return supabase.from('units').select(`
         *,
         profiles!profiles_unit_id_fkey(id, full_name, phone),
-        leases!leases_unit_id_fkey(
-          id, status, monthly_rent, deposit_amount,
-          move_in_date, rent_due_day, lease_start, lease_end, contract_path
-        )
+        leases!leases_unit_id_fkey(*)
       `).eq('id', unitId).single()
     })(),
     (async () => {
@@ -587,6 +588,7 @@ export default async function UnitDetailPage({
         lease_start: string
         lease_end: string | null
         contract_path: string | null
+        deposit_paid_at?: string | null
       }[] | null
     )?.find(l => l.status === 'active') ?? null
 

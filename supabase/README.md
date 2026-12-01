@@ -24,6 +24,7 @@ For a fresh database, apply in this order:
 
 | 15 | `15_enable_pg_cron_pg_net.sql` | The `pg_cron` and `pg_net` extensions for the hourly alerts job (production: already enabled by hand). The job itself is below, not in the file, because it holds the secret |
 | 16 | `16_lock_down_helper_functions.sql` | Signed-out visitors can no longer call `is_landlord()` / `my_unit_id()` (revoked from `public` and `anon`); empty `search_path` on those two and `set_updated_at()` |
+| 21 | `21_move_in_payment.sql` | `leases.deposit_paid_at`, and `attach_tenant(..., p_paid_at_move_in boolean default false)`: the Add Tenant box "First month's rent and deposit already received" records a confirmed payment for the move-in month and marks the deposit received, in the same transaction. Replaces the 8-argument function (old 8-argument calls keep working). 17-20 are in `backend-plan/supabase`. Rollback: `21_rollback.sql`. **Apply before deploying the app code that sends the box** (until then, ticking it shows a message; unticked works as before) |
 
 So: **05 → 06 → 07 → 08 → 09 → 10 → 11 → 12 → 13 → 14 → 15 → 16.**
 
