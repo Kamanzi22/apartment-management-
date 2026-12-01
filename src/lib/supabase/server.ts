@@ -53,7 +53,7 @@ export const getVerifiedUserId = cache(async (): Promise<string | null> => {
 export async function createAdminClient() {
   return createSupabaseClient<Database>(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY!,
+    (process.env.SUPABASE_SERVICE_ROLE_KEY ?? "").replace(/\s+/g, ""), // tolerate keys pasted with line breaks
     { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } }
   )
 }
