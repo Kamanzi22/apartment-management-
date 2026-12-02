@@ -293,8 +293,11 @@ export async function replaceTenant(
   if ('error' in login) return login
   if (login.id === outgoing.tenantId) return { error: 'The new tenant is the same person as the outgoing tenant.' }
 
+  // "First month's rent and deposit already received" (migration 22), ticked by default.
+  const paidAtMoveIn = incoming.get('paid_at_move_in') === '1'
   const { error } = await auth.supabase.rpc('replace_tenancy', {
     p_old_lease: outgoing.leaseId, p_move_out: outgoing.moveOutDate, ...attachArgs(login.id, params),
+    ...(paidAtMoveIn ? { p_paid_at_move_in: true } : {}),
   })
   if (error) {
     if (login.created) await admin.auth.admin.deleteUser(login.id)

@@ -784,6 +784,7 @@ export type Database = {
           p_old_lease: string; p_move_out: string
           p_tenant: string; p_full_name: string; p_phone: string | null; p_unit: string
           p_move_in: string; p_rent: number; p_deposit: number; p_lease_end: string | null
+          p_paid_at_move_in?: boolean
         }
         Returns: string
       }
