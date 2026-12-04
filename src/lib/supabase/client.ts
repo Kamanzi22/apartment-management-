@@ -3,7 +3,8 @@ import type { Database } from './database.types'
 
 export function createClient() {
   return createBrowserClient<Database>(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+    "https://evzdnnoryffsjpvtacio.supabase.co",
+    "sb_publishable_L1apkQ2zKPOinuFgpUrKtw_YKP1lyWh"
   )
 }
+DEBUG: hardcode Supabase URL and key
